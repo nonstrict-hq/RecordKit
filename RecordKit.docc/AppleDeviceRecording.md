@@ -43,6 +43,22 @@ try await recorder.start()
 let result = try await recorder.stop()
 ```
 
+## Disconnects
+
+When the device is disconnected during the recording, for example because its cable is unplugged, RecordKit raises a ``RKRecorder/Signal/Kind/disconnected`` signal for the ``RKRecorder/Signal/Source/appleDevice(_:)`` source. A device that reconnects isn't recorded again, so by default the recording is aborted with an ``RKError/Code/appleDeviceUnavailable`` error, delivered to the abort handler together with what was recorded until then. To decide yourself, pass a ``RKRecorder/SignalsHandler``:
+
+```swift
+let deviceID = device.id
+let recorder = RKRecorder([
+    .appleDevice(deviceID: deviceID)
+], onAbort: { reason in
+    print("Recording aborted: \(reason)")
+}, onSignalsChanged: { signals in
+    let isDisconnected = signals.contains { $0.kind == .disconnected && $0.source == .appleDevice(deviceID) }
+    return isDisconnected ? .abortRecording : .continueRecording
+})
+```
+
 ## Rotation Metadata
 
 When the device rotates during recording, RecordKit writes the rotated video frames to the video file and records each rotation change in a companion metadata file. This enables players to animate rotation transitions during playback.
