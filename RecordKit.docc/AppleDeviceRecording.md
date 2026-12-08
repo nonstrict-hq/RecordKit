@@ -43,6 +43,10 @@ try await recorder.start()
 let result = try await recorder.stop()
 ```
 
+## Screen and Lock
+
+A device sends video only while its screen is on. When its screen is off as the recording is prepared, ``RKRecorder/prepare()`` throws ``RKError/Code/noVideoFramesReceived``: ask the user to wake the device. While it's being recorded, iOS doesn't auto-lock it, but locking it with the side button turns its screen off: it sends no video until the screen is on again, and after ``RKRecorder/Settings/noVideoDuration`` RecordKit raises ``RKRecorder/Signal/Kind/noVideo``, cleared by the first frame.
+
 ## Disconnects
 
 When the device is disconnected during the recording, for example because its cable is unplugged, RecordKit raises a ``RKRecorder/Signal/Kind/disconnected`` signal for the ``RKRecorder/Signal/Source/appleDevice(_:)`` source. A device that reconnects isn't recorded again, so by default the recording is aborted with an ``RKError/Code/appleDeviceUnavailable`` error, delivered to the abort handler together with what was recorded until then. To decide yourself, pass a ``RKRecorder/SignalsHandler``:
