@@ -12,8 +12,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "RecordKit",
-            url: "https://download.nonstrict.eu/recordkit/recordkit-swift-0.108.0.zip",
-            checksum: "f238c1820bf9c6003ae20072530f5bfeb11ce551befb88db299f5296e4973f4b"
+            url: "https://download.nonstrict.eu/recordkit/recordkit-swift-0.109.0.zip",
+            checksum: "3cc9e0581e96faf3d8b2add6138f5d66246571c9c454a75db96ab2701977ab98"
         ),
     ]
 )
